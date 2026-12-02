@@ -1,0 +1,4 @@
+# never commit a flash dump or a vendor package
+*.bin
+*.fwsc
+smk37-backup-*/
