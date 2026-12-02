@@ -164,6 +164,8 @@ izle, işe yaradıysa bir issue'da yaz.
 
 - [smk37-porting-guide](https://github.com/anilalperoner/smk37-porting-guide): bir FM-1 firmware'ini SMK-37'ye taşımak
 - [hello-smk37](https://github.com/anilalperoner/hello-smk37): her kontrolü okuyan bir başlangıç firmware'i
+- [smk37-switch](https://github.com/anilalperoner/smk37-switch): firmware'ler arasında güvenli geçiş
+- [awesome-smk37](https://github.com/anilalperoner/awesome-smk37): SMK-37 için bütün firmware'ler, araçlar ve belgeler
 
 ## Emeği geçenler ve lisans
 

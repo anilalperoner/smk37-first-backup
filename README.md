@@ -163,6 +163,8 @@ Follow the manual steps with your model's package, and say so in an issue if it 
 
 - [smk37-porting-guide](https://github.com/anilalperoner/smk37-porting-guide): bringing an FM-1 firmware to the SMK-37
 - [hello-smk37](https://github.com/anilalperoner/hello-smk37): a starter firmware that reads every control
+- [smk37-switch](https://github.com/anilalperoner/smk37-switch): move between firmwares safely
+- [awesome-smk37](https://github.com/anilalperoner/awesome-smk37): every SMK-37 firmware, tool and document
 
 ## Credits and licence
 
