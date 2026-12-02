@@ -1,0 +1,45 @@
+# The scripts: syntax and shellcheck; smk37-verify.sh on made-up images (a good one and broken ones); the links.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and shellcheck
+        run: |
+          bash -n smk37-backup.sh
+          bash -n smk37-verify.sh
+          shellcheck -S warning smk37-backup.sh smk37-verify.sh
+      - name: smk37-verify.sh on made-up images
+        run: |
+          mkdir -p ok bad
+          # a made-up 1 MiB image: random data, "trimdat" at 0xC1224 (no real unit's data)
+          head -c 1048576 /dev/urandom > ok/smk37-backup-1.bin
+          printf 'trimdat' | dd of=ok/smk37-backup-1.bin bs=1 seek=$((0xC1224)) conv=notrunc
+          cp ok/smk37-backup-1.bin ok/smk37-backup-2.bin
+          (cd ok && sha256sum smk37-backup-*.bin > SHA256.txt)
+          bash smk37-verify.sh ok
+          cp ok/* bad/
+          printf 'X' | dd of=bad/smk37-backup-2.bin bs=1 seek=4096 conv=notrunc
+          if bash smk37-verify.sh bad; then echo "a changed copy passed"; exit 1; fi
+          head -c 1000 ok/smk37-backup-1.bin > short.bin
+          if bash smk37-verify.sh short.bin; then echo "a short file passed"; exit 1; fi
+          echo "verify: good passes, broken ones fail"
+  links:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 3 --accept 200,206,429 './**/*.md'
+          fail: true

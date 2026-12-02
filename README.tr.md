@@ -68,6 +68,8 @@ Sonuç `~/smk37-backup-TARİH-SAAT/` klasöründe:
 | `SHA256.txt` | parmak izleri, kopyaları ileride kontrol etmek için |
 | `DEVICE-INFO.txt` | yedek alınırken hangi firmware çalışıyordu |
 
+Herhangi bir kopyayı `bash smk37-verify.sh KLASÖR` ile kontrol edebilirsin ([aşağıda](#yedeği-sonra-kontrol-et)).
+
 **Klasörü en az iki yerde sakla** (USB bellek, bulut). Kimseyle paylaşma, bir repoya yükleme, başka bir klavyeye yazma.
 
 ## Klavyede zaten özel firmware mi var? (yöntem B)
@@ -102,6 +104,32 @@ Script'in yaptığının aynısı, [port kitinin rehberinden](https://github.com
    `xxd -s 0xC1224 -l 7 smk37-backup-1.bin` (`trimdat` görünür). Biri tutmazsa tekrar oku.
 6. Klavyeyi kapatıp aç. Yedeği iki yerde sakla.
 
+## Yedeği sonra kontrol et
+
+```sh
+bash smk37-verify.sh ~/smk37-backup-20261127-1642      # bir yedek klasörü
+bash smk37-verify.sh /media/usb/smk37-backup-1.bin      # ya da tek bir kopya (USB bellek, buluttan indirilen)
+```
+
+Sadece okur, klavye gerekmez: 1 MiB mı, iki kopya aynı mı, `SHA256.txt` hâlâ tutuyor mu, `0xC1224`'te `trimdat`
+var mı, kalibrasyon ve boot sektörleri boş değil mi. Sakladığın her kopyada arada bir ve bir şeyi geri yazmadan önce
+mutlaka çalıştır.
+
+## Sorun giderme
+
+Gerçek bir cihazda karşılaşılan sorunlar ve çözümleri:
+
+| Görürsen | Yap |
+|---|---|
+| `Klavye bulunamadı` / kurulum aracı port bulamıyor | Sadece şarj eden USB kablosu, ya da MIDI portunu başka bir program tutuyor (DAW, Web MIDI kullanan bir tarayıcı sekmesi): veri kablosu kullan, onları kapat. |
+| `needs mido and python-rtmidi` | venv etkin değil ya da paketler eksik: `source ~/smk37/.venv/bin/activate` ya da `pip install mido python-rtmidi`. `python-rtmidi` derlenirken ALSA başlıkları gerekir (`libasound2-dev` / `alsa-lib-devel`). |
+| `V016’dan eski` | Önce M-VAVE'in kendi güncelleyicisiyle güncelle (stok araçlar eski firmware'i reddeder). |
+| Ekranda UPDATE MODE / bilgisayar "… Update" görüyor | Güncelleme kaydı hâlâ duruyor: kapatıp aç; geçmezse aynı kurulumu tekrar çalıştır ya da stok V016 paketini yükle. |
+| `Boot diski bulunamadı` | `sudo modprobe sg`, sonra `lsscsi -g` (ya da önce/sonra `ls /dev/sg*`) ile yeni `/dev/sgN`'yi bul; elle ver. |
+| Masaüstü `WL82 UBOOT1.00`'ı biçimlendirmeyi öneriyor | **İptal et.** Bu bir disk değil, çipin boot modu. |
+| Okumalar farklı ya da `trimdat` yok | Tekrar oku. Başka bir kablo ya da USB portu işe yarar. Kontrollerden geçmeyen bir yedeği asla saklama. |
+| Yedekten sonra hiç USB cihaz görünmüyor | Klavyeyi kapatıp aç; bilgisayar hâlâ görmüyorsa bilgisayarı yeniden başlat. |
+
 ## Yedeği sonra kullanmak
 
 Çoğu zaman hiç geri yazmazsın.
@@ -131,6 +159,11 @@ cmp app-area.bin check.bin
 Elite, MKE-P37 ve Starrykey 37 Play'de script durur. Yol aynı (modelin kendi Skiff paketiyle:
 `skiff-X.Y.Z-smk37-elite.fwsc`, `-mke`, `-starry`), ama burada denenmedi. Elle adımları kendi modelinin paketiyle
 izle, işe yaradıysa bir issue'da yaz.
+
+## Sonra
+
+- [smk37-porting-guide](https://github.com/anilalperoner/smk37-porting-guide): bir FM-1 firmware'ini SMK-37'ye taşımak
+- [hello-smk37](https://github.com/anilalperoner/hello-smk37): her kontrolü okuyan bir başlangıç firmware'i
 
 ## Emeği geçenler ve lisans
 

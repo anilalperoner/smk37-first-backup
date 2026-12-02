@@ -67,6 +67,8 @@ You get `~/smk37-backup-DATE-TIME/`:
 | `SHA256.txt` | fingerprints, to check the copies later |
 | `DEVICE-INFO.txt` | which firmware was running |
 
+Check any copy with `bash smk37-verify.sh FOLDER` ([below](#check-a-backup-later)).
+
 **Keep the folder in at least two places** (a USB stick, a cloud drive). Do not share it, do not upload it to a
 repository, do not write it to another keyboard.
 
@@ -101,6 +103,32 @@ The same as the script, from the [port kit's guide](https://github.com/genkigenk
    `xxd -s 0xC1224 -l 7 smk37-backup-1.bin` (shows `trimdat`). If any check fails, read again.
 6. Power-cycle the keyboard. Keep the dump in two places.
 
+## Check a backup later
+
+```sh
+bash smk37-verify.sh ~/smk37-backup-20261127-1642      # a backup folder
+bash smk37-verify.sh /media/usb/smk37-backup-1.bin      # or a single copy (a USB stick, a download from the cloud)
+```
+
+Reads only, needs no keyboard: 1 MiB, the two copies identical, `SHA256.txt` still matching, `trimdat` at
+`0xC1224`, the calibration and boot sectors not blank. Run it on every copy you keep, now and then, and before you
+ever write anything back.
+
+## Troubleshooting
+
+Problems met on a real unit, and what fixed them:
+
+| You see | Do |
+|---|---|
+| `Keyboard not found` / the installer finds no port | A charge-only USB cable, or another program holds the MIDI port (a DAW, a browser tab with Web MIDI): use a data cable, close them. |
+| `needs mido and python-rtmidi` | The venv is not active, or the packages are missing: `source ~/smk37/.venv/bin/activate`, or `pip install mido python-rtmidi`. Building `python-rtmidi` needs the ALSA headers (`libasound2-dev` / `alsa-lib-devel`). |
+| `older than V016` | Update with M-VAVE's own updater first (the stock tools refuse older firmware). |
+| The screen says UPDATE MODE / the computer sees "… Update" | The update record is still there: power-cycle; if it stays, run the same install again, or install the stock V016 package. |
+| `Boot disk not found` | `sudo modprobe sg`, then `lsscsi -g` (or `ls /dev/sg*` before and after) to see the new `/dev/sgN`; give it by hand. |
+| The desktop offers to format `WL82 UBOOT1.00` | **Cancel.** It is the chip's boot mode, not a disk. |
+| The reads differ, or no `trimdat` | Read again. Another cable or USB port helps. Never keep a dump that fails the checks. |
+| No USB device at all after the backup | Power the keyboard off and on; if the computer still sees nothing, restart the computer. |
+
 ## Using the backup later
 
 Most of the time you never write it back.
@@ -130,6 +158,11 @@ cmp app-area.bin check.bin
 Elite, MKE-P37 and Starrykey 37 Play: this script stops on them. The way is the same
 (another model's Skiff package: `skiff-X.Y.Z-smk37-elite.fwsc`, `-mke`, `-starry`), but it is untested here.
 Follow the manual steps with your model's package, and say so in an issue if it works.
+
+## Next
+
+- [smk37-porting-guide](https://github.com/anilalperoner/smk37-porting-guide): bringing an FM-1 firmware to the SMK-37
+- [hello-smk37](https://github.com/anilalperoner/hello-smk37): a starter firmware that reads every control
 
 ## Credits and licence
 

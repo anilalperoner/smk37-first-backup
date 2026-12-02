@@ -18,6 +18,7 @@
 #
 # Tested on one SMK-37 Pro running M-VAVE V016 (Zorin OS, 27 Nov 2026). SMK-37 Pro only.
 
+# shellcheck disable=SC1112,SC2209  # (Turkish apostrophes in messages; L=tr is a string)
 set -uo pipefail   # no set -e on purpose: every step's failure is caught below
 
 WORK="${SMK_WORK:-$HOME/smk37}"
@@ -118,7 +119,7 @@ cd "$WORK/skiff" || stop "skiff?"
 t 'Waiting for the WL82 UBOOT1.00 disk (30 s at most)...' 'WL82 UBOOT1.00 diski bekleniyor (en fazla 30 sn)...'; echo
 t 'If the system offers to FORMAT or initialise this disk: CANCEL.' 'Sistem bu diski BİÇİMLENDİRMEYİ ya da başlatmayı önerirse: İPTAL ET.'; echo
 DEV=""
-for i in $(seq 1 30); do
+for _ in $(seq 1 30); do
   AFTER="$(ls /dev/sg* 2>/dev/null | sort)"
   DEV="$(comm -13 <(echo "$BEFORE") <(echo "$AFTER") | head -n1)"
   [ -n "$DEV" ] && break

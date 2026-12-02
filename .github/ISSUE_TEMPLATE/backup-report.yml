@@ -1,0 +1,41 @@
+name: Backup report (worked or not)
+description: You ran smk37-backup.sh or the manual steps. Every report helps, especially from other models and systems.
+labels: [report]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never attach your .bin files**: they hold your unit's calibration and Bluetooth data. The checks' output is enough."
+  - type: dropdown
+    id: model
+    attributes:
+      label: Keyboard
+      options: [SMK-37 Pro, SMK-37 Elite, MKE-P37, Starrykey 37 Play]
+    validations:
+      required: true
+  - type: input
+    id: fw
+    attributes:
+      label: Firmware before the backup
+      description: "bash smk37-backup.sh --info (e.g. SMK-37 Pro_016)"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Computer
+      placeholder: Zorin OS 17 / Ubuntu 24.04 / Fedora 41 / Windows 11 (manual steps)
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [Backup OK (all checks passed), A check failed, It stopped before reading]
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: The script's output
+      description: From the start to the end (or smk37-verify.sh's output)
+      render: text

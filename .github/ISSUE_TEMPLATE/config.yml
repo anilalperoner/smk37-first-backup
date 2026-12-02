@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The port kit's update and recovery guide
+    url: https://github.com/genkigenki/fm1-to-smk37/blob/main/docs/02-update-and-recovery.md
+    about: Where the method comes from
